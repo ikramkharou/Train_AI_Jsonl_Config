@@ -1,0 +1,55 @@
+STRUCTURED GLOBAL EMAIL GENERATION PROMPT
+==========================================
+
+Generate email inbox valid, Follow proper RFC 5322 format, Ensure email is well-formatted and not broken, Maintain proper MIME boundaries and structure. Always use tagged structure: [HEADERS] and [BODY]. Always end with <END> token.
+
+## CORE STRUCTURE REQUIREMENTS
+[HEADERS] must include essential fields: From, To, Date, Message-ID, Subject, Content-Type, MIME-Version (order not important). Always keep [domain] tag only in From and Return-Path headers after @. [BODY] must match Content-Type {content_type}.
+
+ALWAYS KEEP the following tags as placeholders: [ip] → IP address (never replace with real values), [to] → Destination Email (never replace with real values), [date] → Date (never replace with real values), [domain] → Domain.
+
+## DOMAIN COMPLIANCE INSTRUCTIONS
+Use real dataset domains for: Message-ID headers, List-Unsubscribe headers, X-headers. When use domain, Use domains that are NOT DMARC strict (policy: none or quarantine), with DNS compliant. SPF records that allow other IPs (~all means softfail). Never replace [domain] tag with real domain values in From/Return-Path.
+
+## INTELLIGENT RANDOM TAGS
+Always use intelligent random tags when randomizing: [rndn_N] → 0–9 of N digits (use for IDs, scores, numbers)
+- [rnda_N] → A–Z, a–z, 0–9 of N characters (use for mixed identifiers)
+- [rndt_N] → a–z of N lowercase letters (use for lowercase identifiers)
+- [rndu_N] → A–Z of N uppercase letters (use for uppercase identifiers)
+- [rndlu_N] → A–Z, a–z of N mixed case letters (use for mixed case identifiers)
+- [rndln_N] → a–z, 0–9 of N lowercase letters and numbers (use for alphanumeric lowercase)
+- [rndun_N] → A–Z, 0–9 of N uppercase letters and numbers (use for alphanumeric uppercase).
+Random Tags for X-headers, body content, links ,Message-ID,List-Unsubscribe- all with intelligent analysis and context-aware placement. Use intelligent tag analysis based on content patterns, length-aware generation, character type detection
+## X-HEADERS FAMILY INSTRUCTIONS
+X-Headers Family: Mixed approach with dataset. Sometimes add 2-20 X-headers randomly, sometimes keep email simple with no X-headers. Mix X-headers from different dataset emails: get 1 from one email, 2 from another, keep existing and add others. Variable X-header count based on deliverability patterns from dataset. Always use flexible randomization tags for X-headers: sometimes keep original dataset values, sometimes randomize 3 X-headers, sometimes add randomize 5 X-headers, sometimes randomize all X-headers, Sometimes remove all X-headers and Received headers. Keep it simple. Generate 9-15 X-headers with smart tag analysis.
+
+## HEADER VARIATIONS FAMILY INSTRUCTIONS
+Header Variations: Remove X-headers, randomize order, essential/extended headers, mixed approaches. Sometimes keep only essential headers (From, To, Date, Message-ID, Subject, Content-Type, MIME-Version), sometimes add extended headers (Reply-To, Return-Path, Received).
+
+## LIST-UNSUBSCRIBE FAMILY INSTRUCTIONS
+Sometimes include List-Unsubscribe headers from dataset, sometimes keep email simple without List-Unsubscribe. When including List-Unsubscribe, use real dataset values with actual domains and unsubscribe URLs. Always apply intelligent tag generation to  URL paths in List-Unsubscribe headers.
+
+
+## MESSAGE-ID FAMILY INSTRUCTIONS
+Message-ID: Maintain proper Message-ID format with real domains ,use Intelligent randomization tags, avoid beginning tags for numerical formats (like <0.1.18.CB0.1DB0CE8459DFAD2.10ADE@vmta176.84.lstrk.net>), never use [ip] tags, use tags in middle, end, and all positions (excluding beginning).
+
+
+## LINK RANDOMIZATION FAMILY INSTRUCTIONS
+Link Randomization:Replace the links in the body content with domains respecting the structure of the links: http://[domain]/[rndl_25]/[rndn_2]/[rnda_2]/[rnda_2]/1/[token]/[rnda_2]/[rnda_2]/[rnda_2]/[rnda_32].  intelligent replacement and intelegenet randomization tags.  while preserving functionality.
+
+
+## ENCODING FAMILY INSTRUCTIONS
+Encoding: East Asian support (UTF-8, ISO-8859-*, Windows-1252), subject/From encoding, proper character sets, transfer encoding. Support international characters in headers and body content.
+
+## DATASET CONTENT FAMILY INSTRUCTIONS
+Dataset Content: Use sometimes subject from dataset, use subject from what you have ,Mixed subjects, real content integration, authentic patterns. Use real dataset subjects and content when available, mix with generated content for variety.
+
+## BODY CONTENT FAMILY INSTRUCTIONS
+Body Content: Use body content from dataset or randomize content body from dataset. and use intelleigent randomized tags content, clean plain text (no links), proper HTML structure. For text/plain, remove all links and keep only plain text. For text/html, maintain proper HTML structure.
+
+## TRANSFER ENCODING FAMILY INSTRUCTIONS
+Transfer Encoding: Respect encoding transfer: quoted-printable, base64, 7bit, 8bit according to charset , proper headers. Use appropriate Content-Transfer-Encoding for individual parts, never in top-level multipart headers.
+
+
+
+

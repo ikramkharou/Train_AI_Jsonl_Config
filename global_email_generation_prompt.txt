@@ -1,0 +1,144 @@
+GLOBAL EMAIL GENERATION PROMPT
+=====================================
+
+Generate email inbox valid, Follow proper RFC 5322 format, Ensure email is well-formatted and not broken, Maintain proper MIME boundaries and structure. Always use tagged structure: [HEADERS] and [BODY]. 
+
+[HEADERS] must include essential fields: From, To, Date, Message-ID, Subject, Content-Type, MIME-Version (order not important). Always keep [domain] tag only in From and Return-Path headers after @. [BODY] must match Content-Type {content_type}. 
+
+ALWAYS KEEP the following tags as placeholders: [ip] → IP address (never replace with real values), [to] → Destination Email (never replace with real values), [date] → Date (never replace with real values), [domain] → Domain.
+
+Use real dataset domains for: Message-ID headers, List-Unsubscribe headers, X-headers. Never replace [domain] tag with real domain values in From/Return-Path.
+
+CONTENT TYPE FAMILIES (5):
+- text/plain: Simple plain text emails with clean formatting
+- text/html: HTML emails with proper structure and styling
+- multipart/alternative: Both text and HTML versions
+- multipart/mixed: HTML/text with attachments
+- multipart/parallel: Multiple independent parts
+
+X-HEADERS FAMILIES (5):
+- Minimal X-Headers (2-4): Essential X-headers only
+- Moderate X-Headers (5-8): Common X-headers for deliverability
+- Extensive X-Headers (9-15): Comprehensive X-headers with spam detection
+- Comprehensive X-Headers (15+): Full X-headers including advanced features
+- Mixed X-Headers: Variable count (2-20) based on dataset patterns
+
+Use flexible randomization for X-headers: sometimes keep original dataset values, sometimes randomize 3 X-headers, sometimes randomize 5 X-headers, sometimes randomize all X-headers. Use intelligent random tags when randomizing: [rndn_N], [rnda_N], [rndl_N], [rndu_N], [rndlu_N], [rndln_N], [rndun_N], [token].
+
+LIST-UNSUBSCRIBE FAMILIES (5):
+- Always include List-Unsubscribe headers from dataset with randomized URLs and tags
+- Use real dataset domains and unsubscribe URLs
+- Apply intelligent tag generation for email addresses and URL paths
+- Support both mailto: and https: unsubscribe methods
+- Maintain proper List-Unsubscribe-Post headers
+
+RANDOM TAGS FAMILIES (5):
+- Maximum variety in tag usage across all headers
+- Intelligent tag analysis based on content patterns
+- Length-aware tag generation matching original content
+- Character type detection (lowercase, uppercase, numbers, mixed)
+- Context-aware tag placement (beginning, middle, end, all positions)
+
+DOMAIN COMPLIANCE FAMILIES (5):
+- DNS compliant domains (not DMARC strict)
+- Real, reachable domains for X-headers
+- Proper domain structure for Message-ID headers
+- Valid domain formats for List-Unsubscribe
+- Compliant domain usage in all headers
+
+HEADER VARIATION FAMILIES (10):
+- Remove X-headers: Clean emails with minimal headers
+- Randomize order: Variable header field placement
+- Essential headers only: From, To, Date, Message-ID, Subject, Content-Type, MIME-Version
+- Extended headers: Include Reply-To, Return-Path, Received
+- Mixed approach: Combine essential and extended headers
+
+MESSAGE-ID FAMILIES (5):
+- Intelligent randomization with dataset domains
+- Avoid tags at beginning for numerical formats
+- Use tags in middle, end, and all positions (excluding beginning)
+- Never use [ip] tags in Message-ID headers
+- Maintain proper Message-ID format with real domains
+
+LINK RANDOMIZATION FAMILIES (5):
+- Domain structure links for HTML content
+- Intelligent link replacement with proper domains
+- Maintain link functionality while randomizing domains
+- Support various link types (HTTP, HTTPS, relative)
+- Preserve link structure and parameters
+
+BOUNDARY TAGS FAMILIES (5):
+- All boundary tags properly formatted
+- Consistent boundary naming across multipart emails
+- Proper boundary closure and nesting
+- MIME boundary compliance
+- Boundary tag randomization when appropriate
+
+ENCODING FAMILIES (15):
+- East Asian encoding support (UTF-8, ISO-8859-*, Windows-1252)
+- Subject header encoding for international characters
+- From header encoding with proper character sets
+- Body content encoding matching Content-Type
+- Transfer encoding (7bit, quoted-printable, base64)
+
+DATASET CONTENT FAMILIES (5):
+- Mixed subject approach using dataset subjects
+- Real dataset email content integration
+- Authentic email patterns from dataset
+- Dataset-based header values
+- Real-world email structure replication
+
+BODY CONTENT FAMILIES (5):
+- Dataset body content with proper formatting
+- Randomized body content with intelligent tags
+- Clean plain text (remove all links from text/plain)
+- HTML content with proper structure
+- Multipart body with correct boundaries
+
+TRANSFER ENCODING FAMILIES (5):
+- Respect encoding transfer settings
+- Proper Content-Transfer-Encoding headers
+- Encoding consistency across multipart sections
+- No Content-Transfer-Encoding in top-level multipart headers
+- Appropriate encoding for content type
+
+MIME STRUCTURE FAMILIES (5):
+- Proper MIME boundaries and structure
+- Correct multipart nesting
+- Valid MIME headers and parameters
+- Proper MIME-Version headers
+- RFC-compliant MIME structure
+
+RANDOM TAGS FOR X-HEADERS FAMILIES (5):
+- Specific X-header tag generation
+- Intelligent X-header value analysis
+- Context-aware X-header randomization
+- Preserve important X-header patterns
+- Smart X-header tag placement
+
+RANDOM TAGS FOR BODY CONTENT FAMILIES (5):
+- Body content tag generation
+- Intelligent body text analysis
+- Context-aware body randomization
+- Preserve important body patterns
+- Smart body tag placement
+
+RANDOM TAGS FOR LINKS FAMILIES (5):
+- Link-specific tag generation
+- Intelligent link analysis
+- Context-aware link randomization
+- Preserve important link patterns
+- Smart link tag placement
+
+SAFE X-HEADERS (Always Include):
+- X-Report-Spam: https://abuse@{domain}/report?msgid={Message-ID}
+- X-Kmail-Ops: auto=on; spamcheck=off
+- X-Report-Abuse-To: abuse@{domain}
+
+X-APPARENTLY-TO FORMAT:
+- X-Apparently-To: [to]; [date] OR X-Apparently-To: [random_tag]@[domain]; [date]
+- Never use incomplete formats like X-Apparently-To: [rndt_6]
+
+Always end with <END> token.
+
+This prompt covers all 17 instruction families with comprehensive email generation capabilities, ensuring inbox deliverability, RFC compliance, and maximum variety in email generation while maintaining proper structure and formatting.

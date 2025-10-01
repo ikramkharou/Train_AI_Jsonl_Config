@@ -1,0 +1,19 @@
+# Ignore everything by default
+*
+
+# But don't ignore these specific files
+!extract_emails_json.py
+!test_jsonl_from_email_test_backup.py
+!perfect_jsonl_generator.py
+!s3_uploader.py
+!split_jsonl_80_20.py
+!dns_domain_checker.py
+!clean_jsonl_headers.py
+!clean_mime_duplicates.py
+!concise_global_prompt.txt
+!global_email_generation_prompt.txt
+!README.md
+
+# Don't ignore directories (needed for the above files to be tracked)
+!*/
+!.gitignore
